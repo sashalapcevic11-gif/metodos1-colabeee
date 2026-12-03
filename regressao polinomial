@@ -1,0 +1,52 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.array([0, 1, 2, 3, 4, 5])
+y = np.array([2.1, 7.7, 13.6, 27.2, 40.9, 61.1])
+
+n = len(x)
+
+# Matriz dos coeficientes
+A = np.array([
+    [n,         sum(x),    sum(x**2)],
+    [sum(x),    sum(x**2), sum(x**3)],
+    [sum(x**2), sum(x**3), sum(x**4)]
+])
+
+# Vetor independente
+B = np.array([
+    sum(y),
+    sum(x*y),
+    sum(x**2*y)
+])
+
+# Resolvendo o sistema linear
+a0, a1, a2 = np.linalg.solve(A, B)
+
+# Polinômio ajustado
+f = a0 + a1*x + a2*x**2
+
+# Coeficiente de determinação
+ym = sum(y)/n
+
+St = sum((y - ym)**2)
+Sr = sum((y - f)**2)
+
+R2 = (St - Sr)/St
+
+print("a0 =", a0)
+print("a1 =", a1)
+print("a2 =", a2)
+print("St =", St)
+print("Sr =", Sr)
+print("R² =", R2)
+
+# Gráfico
+xx = np.linspace(min(x), max(x), 100)
+yy = a0 + a1*xx + a2*xx**2
+
+plt.scatter(x, y, label="Dados experimentais")
+plt.plot(xx, yy, color="red", label="Polinômio")
+plt.legend()
+plt.grid()
+plt.show()
