@@ -1,0 +1,36 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Dados experimentais
+x = np.array([0, 2, 4, 6, 9, 11, 12, 15, 17, 19])
+y = np.array([5, 6, 7, 8, 9, 10, 10, 11, 12, 12])
+
+n = len(x)
+
+# Somatórios
+Sx = sum(x)
+Sy = sum(y)
+Sx2 = sum(x**2)
+Sxy = sum(x*y)
+
+# Coeficiente angular
+a1 = (n*Sxy - Sx*Sy)/(n*Sx2 - Sx**2)
+
+# Coeficiente linear
+a0 = Sy/n - a1*Sx/n
+
+# Reta ajustada
+f = a0 + a1*x
+
+# Resultados
+print("a0 =", a0)
+print("a1 =", a1)
+
+# Gráfico
+plt.scatter(x, y, label="Dados experimentais")
+plt.plot(x, f, color="red", label="Reta ajustada")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.legend()
+plt.grid()
+plt.show()
